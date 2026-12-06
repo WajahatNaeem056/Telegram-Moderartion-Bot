@@ -1,0 +1,15 @@
+package com.telegram.bot;
+
+public class BotConfig {
+    public static final String BOT_TOKEN = System.getenv("BOT_TOKEN");
+    public static final String BOT_NAME = System.getenv("BOT_NAME");
+
+    // Time in seconds after which sticker will be deleted
+    public static final int DELETE_DELAY = 30;
+
+    public static void validate() {
+        if (BOT_TOKEN == null || BOT_TOKEN.isBlank() || BOT_NAME == null || BOT_NAME.isBlank()) {
+            throw new IllegalStateException("BOT_TOKEN and BOT_NAME environment variables must be set");
+        }
+    }
+}
